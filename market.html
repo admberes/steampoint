@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
-  <meta name="description" content="SteamPoint Market – digitální produkty pro tvůrce, streamery a komunity.">
+  <meta name="description" content="SteamPoint Market — browse available digital products.">
   <title>Market — SteamPoint</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/content.js"></script><script defer src="assets/js/app.js"></script>
 </head>
 <body data-page="market">
-  <a class="skip-link" href="#main-content">Přejít na obsah</a><header class="site-header" data-site-header></header>
+  <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-site-header></header>
   <main id="main-content">
     <section class="page-hero section compact-hero">
-      <div class="container page-hero-inner reveal"><p class="eyebrow">Digitální obchod</p><h1>Najdi nástroj pro svůj <span class="text-gradient">další nápad.</span></h1><p>UI balíčky, stream grafika a komunitní nástroje. Přehledně a na jednom místě.</p></div>
+      <div class="container page-hero-inner reveal"><p class="eyebrow">Market</p><h1>Find What You’re <span class="text-gradient">Looking For</span></h1><p>Browse available digital products and find exactly what you need.</p></div>
     </section>
     <section class="section section-tight">
       <div class="container">
-        <div class="section-title-row reveal"><div><p class="eyebrow">Kategorie</p><h2>Procházej podle zaměření</h2></div><button class="text-link text-button" type="button" data-clear-product-filter>Zobrazit vše <span aria-hidden="true">→</span></button></div>
+        <div class="section-title-row reveal"><div><p class="eyebrow">Category</p><h2>Browse the Market</h2></div><button class="text-link text-button" type="button" data-clear-product-filter>View all <span aria-hidden="true">→</span></button></div>
         <div class="category-grid" data-product-categories></div>
       </div>
     </section>
     <section class="section section-surface" id="products">
       <div class="container">
         <div class="catalog-toolbar">
-          <div><p class="eyebrow">Market</p><h2 data-market-title>Všechny produkty</h2></div>
+          <div><p class="eyebrow">Market</p><h2 data-market-title>All products</h2></div>
           <p class="result-count" data-product-count></p>
         </div>
-        <div class="filter-chips" data-product-filters aria-label="Filtr produktů"></div>
+        <div class="filter-chips" data-product-filters aria-label="Product filters"></div>
         <div class="card-grid product-grid" data-market-products></div>
-        <div class="empty-state" data-market-empty hidden><span class="empty-icon">◇</span><h3>V této kategorii zatím nic není</h3><p>Zkus vybrat jinou kategorii nebo zobrazit všechny produkty.</p><button class="button button-secondary" type="button" data-clear-product-filter>Zobrazit vše</button></div>
+        <div class="empty-state" data-market-empty hidden><span class="empty-icon">◇</span><h3>Nothing is listed in this category</h3><p>Try another category or view all products.</p><button class="button button-secondary" type="button" data-clear-product-filter>View all</button></div>
       </div>
     </section>
   </main>

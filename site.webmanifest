@@ -1,7 +1,7 @@
 {
   "name": "SteamPoint",
   "short_name": "SteamPoint",
-  "description": "Digitální produkty, užitečné soubory a komunita na jednom místě.",
+  "description": "Digital products, useful downloads, and community content in one place.",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#07111f",

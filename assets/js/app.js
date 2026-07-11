@@ -9,7 +9,7 @@
 
   if (!data || !data.site) {
     document.body.innerHTML =
-      '<main class="section"><div class="container empty-state"><span class="empty-icon">!</span><h1>Obsah webu se nepodařilo načíst</h1><p>Zkontroluj soubor <strong>assets/js/content.js</strong>.</p><a class="button button-primary" href="index.html">Zkusit znovu</a></div></main>';
+      '<main class="section"><div class="container empty-state"><span class="empty-icon">!</span><h1>Content could not be loaded</h1><p>Check the <strong>assets/js/content.js</strong> file.</p><a class="button button-primary" href="index.html">Try again</a></div></main>';
     return;
   }
 
@@ -133,24 +133,24 @@
     }
 
     target.innerHTML =
-      '<nav class="nav-shell" aria-label="Hlavní navigace">' +
-        '<a class="brand" href="index.html" aria-label="SteamPoint – Homepage">' +
+      '<nav class="nav-shell" aria-label="Main navigation">' +
+        '<a class="brand" href="index.html" aria-label="SteamPoint — Homepage">' +
           '<img src="assets/images/logo-mark.svg" width="38" height="38" alt="">' +
           '<span class="brand-text">Steam<em>Point</em></span>' +
         "</a>" +
         '<div class="nav-menu" id="main-menu">' +
           navLink("home", "index.html", "Homepage") +
           navLink("market", "market.html", "Market") +
-          navLink("downloads", "downloads.html", "Downloads / ZIP") +
+          navLink("downloads", "downloads.html", "Downloads") +
         "</div>" +
         '<div class="nav-actions">' +
-          '<a class="header-discord" href="' + escapeHTML(discord) + '" target="_blank" rel="noopener noreferrer" aria-label="Připojit se na Discord">' +
+          '<a class="header-discord" href="' + escapeHTML(discord) + '" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">' +
             icon("discord") + '<span class="discord-label">Join Discord</span>' +
           "</a>" +
-          '<a class="cart-link' + (activeGroup === "cart" ? " is-active" : "") + '" href="cart.html" aria-label="Otevřít nákupní košík">' +
+          '<a class="cart-link' + (activeGroup === "cart" ? " is-active" : "") + '" href="cart.html" aria-label="Open shopping cart">' +
             icon("cart") + '<span class="cart-count" data-cart-count>0</span>' +
           "</a>" +
-          '<button class="nav-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Otevřít navigaci"><span></span></button>' +
+          '<button class="nav-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span></span></button>' +
         "</div>" +
       "</nav>";
 
@@ -160,14 +160,14 @@
     function closeMenu() {
       menu.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Otevřít navigaci");
+      toggle.setAttribute("aria-label", "Open navigation");
       document.body.classList.remove("nav-open");
     }
 
     toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "Otevřít navigaci" : "Zavřít navigaci");
+      toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
       menu.classList.toggle("is-open", !open);
       document.body.classList.toggle("nav-open", !open);
     });
@@ -205,15 +205,15 @@
           '<a class="brand" href="index.html"><img src="assets/images/logo-mark.svg" width="38" height="38" alt=""><span class="brand-text">Steam<em>Point</em></span></a>' +
           "<p>" + escapeHTML(data.site.description) + "</p>" +
         "</div>" +
-        '<div class="footer-column"><h2>Navigace</h2><ul class="footer-links">' +
-          '<li><a href="index.html">Homepage</a></li><li><a href="market.html">Market</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="cart.html">Košík</a></li>' +
+        '<div class="footer-column"><h2>Navigation</h2><ul class="footer-links">' +
+          '<li><a href="index.html">Homepage</a></li><li><a href="market.html">Market</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="cart.html">Cart</a></li>' +
         "</ul></div>" +
-        '<div class="footer-column"><h2>Obsah</h2><ul class="footer-links">' +
-          '<li><a href="market.html?category=ui-kits">UI balíčky</a></li><li><a href="market.html?category=stream-assets">Stream grafika</a></li><li><a href="downloads.html">ZIP soubory</a></li>' +
+        '<div class="footer-column"><h2>Content</h2><ul class="footer-links">' +
+          '<li><a href="market.html?category=accounts">Accounts</a></li><li><a href="downloads.html?category=action">Action</a></li><li><a href="downloads.html">All Downloads</a></li>' +
         "</ul></div>" +
-        '<div class="footer-column"><h2>Komunita</h2><div class="footer-community"><p>Přidej se k nám a měj přehled o novém obsahu.</p><a class="text-link" href="' + escapeHTML(discord) + '" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a></div></div>' +
+        '<div class="footer-column"><h2>Community</h2><div class="footer-community"><p>Join us and stay up to date with upcoming content.</p><a class="text-link" href="' + escapeHTML(discord) + '" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a></div></div>' +
       "</div>" +
-      '<div class="container footer-bottom"><p>© ' + year + " " + escapeHTML(data.site.name) + '. Všechna práva vyhrazena.</p><p>Originální projekt • Není spojen s platformou Steam</p></div>';
+      '<div class="container footer-bottom"><p>© ' + year + " " + escapeHTML(data.site.name) + '. All rights reserved.</p><p>Original project • Not affiliated with Steam</p></div>';
   }
 
   function connectDiscordLinks() {
@@ -232,7 +232,7 @@
       var merged = {};
       parsed.forEach(function (item) {
         var id = String(item && item.productId || "");
-        var productExists = data.products.some(function (product) { return product.id === id; });
+        var productExists = data.products.some(function (product) { return product.id === id && product.available !== false; });
         var quantity = Math.floor(Number(item && item.quantity));
         if (!productExists || !Number.isFinite(quantity) || quantity < 1) return;
         merged[id] = Math.min(99, (merged[id] || 0) + quantity);
@@ -251,7 +251,7 @@
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch (error) {
-      /* Košík zůstane funkční v rámci aktuální stránky i bez LocalStorage. */
+      /* The cart remains usable for the current page when LocalStorage is unavailable. */
     }
     updateCartCount(true);
   }
@@ -266,7 +266,7 @@
     var count = cartCount();
     $$("[data-cart-count]").forEach(function (badge) {
       badge.textContent = String(count);
-      badge.closest("a").setAttribute("aria-label", "Otevřít nákupní košík – " + count + (count === 1 ? " položka" : count >= 2 && count <= 4 ? " položky" : " položek"));
+      badge.closest("a").setAttribute("aria-label", "Open shopping cart — " + count + (count === 1 ? " item" : " items"));
       if (animate) {
         badge.classList.remove("bump");
         void badge.offsetWidth;
@@ -277,7 +277,10 @@
 
   function addToCart(productId, quantity) {
     var product = data.products.find(function (item) { return item.id === productId; });
-    if (!product) return;
+    if (!product || product.available === false) {
+      if (product) showToast("Unavailable", product.name + " cannot be purchased.");
+      return;
+    }
     var amount = Math.max(1, Math.min(99, Math.floor(Number(quantity) || 1)));
     var cart = readCart();
     var existing = cart.find(function (item) { return item.productId === productId; });
@@ -287,7 +290,7 @@
       cart.push({ productId: productId, quantity: amount });
     }
     writeCart(cart);
-    showToast("Přidáno do košíku", product.name);
+    showToast("Added to cart", product.name);
   }
 
   function setCartQuantity(productId, quantity) {
@@ -303,7 +306,7 @@
     var product = data.products.find(function (item) { return item.id === productId; });
     var cart = readCart().filter(function (item) { return item.productId !== productId; });
     writeCart(cart);
-    if (product) showToast("Odebráno z košíku", product.name);
+    if (product) showToast("Removed from cart", product.name);
   }
 
   function showToast(title, message) {
@@ -324,22 +327,26 @@
 
   function renderProductCard(product, shouldReveal) {
     var category = productCategory(product.categoryId);
+    var unavailable = product.available === false;
+    var imageMarkup = unavailable
+      ? '<div class="product-image-link unavailable-surface" aria-label="' + escapeHTML(product.name) + ' is unavailable"><img class="product-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="800" height="540" loading="lazy"><span class="availability-ribbon">UNAVAILABLE</span></div>'
+      : '<a class="product-image-link" href="product.html?id=' + encodeURIComponent(product.id) + '" aria-label="View ' + escapeHTML(product.name) + '"><img class="product-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="800" height="540" loading="lazy">' + (product.badge ? '<span class="product-badge">' + escapeHTML(product.badge) + "</span>" : "") + "</a>";
+    var titleMarkup = unavailable
+      ? "<h3>" + escapeHTML(product.name) + "</h3>"
+      : '<h3><a href="product.html?id=' + encodeURIComponent(product.id) + '">' + escapeHTML(product.name) + "</a></h3>";
+    var actionMarkup = unavailable
+      ? '<button class="icon-button unavailable-control" type="button" disabled aria-label="' + escapeHTML(product.name) + ' is unavailable">' + icon("cart") + "</button>"
+      : '<a class="details-link" href="product.html?id=' + encodeURIComponent(product.id) + '" aria-label="Open ' + escapeHTML(product.name) + ' details"><span aria-hidden="true">→</span></a><button class="icon-button" type="button" data-add-to-cart="' + escapeHTML(product.id) + '" aria-label="Add ' + escapeHTML(product.name) + ' to cart">' + icon("plus") + "</button>";
     return (
-      '<article class="product-card' + (shouldReveal ? " reveal" : "") + '">' +
-        '<a class="product-image-link" href="product.html?id=' + encodeURIComponent(product.id) + '" aria-label="Detail produktu ' + escapeHTML(product.name) + '">' +
-          '<img class="product-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="800" height="540" loading="lazy">' +
-          (product.badge ? '<span class="product-badge">' + escapeHTML(product.badge) + "</span>" : "") +
-        "</a>" +
+      '<article class="product-card' + (unavailable ? " is-unavailable" : "") + (shouldReveal ? " reveal" : "") + '">' +
+        imageMarkup +
         '<div class="product-content">' +
-          '<span class="product-category">' + escapeHTML(category ? category.name : "Ostatní") + "</span>" +
-          '<h3><a href="product.html?id=' + encodeURIComponent(product.id) + '">' + escapeHTML(product.name) + "</a></h3>" +
+          '<span class="product-category">' + escapeHTML(category ? category.name : "Other") + "</span>" +
+          titleMarkup +
           '<p class="product-description">' + escapeHTML(product.shortDescription) + "</p>" +
           '<div class="product-card-bottom">' +
-            '<span class="price">' + formatPrice(product.price) + " <small>jednorázově</small></span>" +
-            '<div class="card-actions">' +
-              '<a class="details-link" href="product.html?id=' + encodeURIComponent(product.id) + '" aria-label="Otevřít detail ' + escapeHTML(product.name) + '"><span aria-hidden="true">→</span></a>' +
-              '<button class="icon-button" type="button" data-add-to-cart="' + escapeHTML(product.id) + '" aria-label="Přidat ' + escapeHTML(product.name) + ' do košíku">' + icon("plus") + "</button>" +
-            "</div>" +
+            '<span class="price">' + (unavailable ? "—" : formatPrice(product.price) + " <small>one-time</small>") + "</span>" +
+            '<div class="card-actions">' + actionMarkup + "</div>" +
           "</div>" +
         "</div>" +
       "</article>"
@@ -348,17 +355,25 @@
 
   function renderDownloadCard(file) {
     var category = downloadCategory(file.categoryId);
+    var unavailable = file.available === false;
+    var thumbMarkup = unavailable
+      ? '<div class="download-thumb unavailable-surface" aria-label="' + escapeHTML(file.name) + ' is unavailable"><img src="' + safeImage(file.image) + '" alt="' + escapeHTML(file.name) + '" width="800" height="540" loading="lazy"><span class="file-type">' + escapeHTML(file.fileType || "FILE") + '</span><span class="availability-ribbon">UNAVAILABLE</span></div>'
+      : '<a class="download-thumb" href="file.html?id=' + encodeURIComponent(file.id) + '" aria-label="View ' + escapeHTML(file.name) + '"><img src="' + safeImage(file.image) + '" alt="' + escapeHTML(file.name) + '" width="800" height="540" loading="lazy"><span class="file-type">' + escapeHTML(file.fileType || "FILE") + "</span></a>";
+    var fileTitle = unavailable
+      ? "<h3>" + escapeHTML(file.name) + "</h3>"
+      : '<h3><a href="file.html?id=' + encodeURIComponent(file.id) + '">' + escapeHTML(file.name) + "</a></h3>";
     return (
-      '<article class="download-card reveal">' +
-        '<a class="download-thumb" href="file.html?id=' + encodeURIComponent(file.id) + '" aria-label="Detail souboru ' + escapeHTML(file.name) + '">' +
-          '<img src="' + safeImage(file.image) + '" alt="' + escapeHTML(file.name) + '" width="800" height="540" loading="lazy">' +
-          '<span class="file-type">' + escapeHTML(file.fileType || "ZIP") + "</span>" +
-        "</a>" +
+      '<article class="download-card' + (unavailable ? " is-unavailable" : "") + ' reveal">' +
+        thumbMarkup +
         '<div class="download-card-body">' +
-          '<div class="download-meta"><span class="size">' + escapeHTML(file.sizeLabel) + "</span><span>" + escapeHTML(category ? category.name : "Ostatní") + "</span></div>" +
-          '<h3><a href="file.html?id=' + encodeURIComponent(file.id) + '">' + escapeHTML(file.name) + "</a></h3>" +
+          '<div class="download-meta"><span class="size">' + escapeHTML(file.sizeLabel) + "</span><span>" + escapeHTML(category ? category.name : "Other") + "</span></div>" +
+          fileTitle +
           "<p>" + escapeHTML(file.shortDescription) + "</p>" +
-          '<div class="download-card-bottom"><a class="text-link" href="file.html?id=' + encodeURIComponent(file.id) + '">Zobrazit detail <span aria-hidden="true">→</span></a><span class="downloads-number">↓ ' + formatNumber(file.downloadCount) + " stažení</span></div>" +
+          '<div class="download-card-bottom">' +
+            (unavailable
+              ? '<button class="text-link unavailable-link" type="button" disabled>Download unavailable</button><span class="downloads-number">Not available</span>'
+              : '<a class="text-link" href="file.html?id=' + encodeURIComponent(file.id) + '">View details <span aria-hidden="true">→</span></a><span class="downloads-number">↓ ' + formatNumber(file.downloadCount) + " downloads</span>") +
+          "</div>" +
         "</div>" +
       "</article>"
     );
@@ -369,11 +384,11 @@
     target.innerHTML =
       '<div class="empty-state not-found-state">' +
         '<span class="empty-icon">?</span>' +
-        "<h1>" + (isProduct ? "Produkt nebyl nalezen" : "Soubor nebyl nalezen") + "</h1>" +
-        "<p>Odkaz je neplatný nebo byla položka z nabídky odstraněna.</p>" +
-        '<a class="button button-primary" href="' + (isProduct ? "market.html" : "downloads.html") + '">Zpět na ' + (isProduct ? "Market" : "Downloads") + "</a>" +
+        "<h1>" + (isProduct ? "Product not found" : "Download not found") + "</h1>" +
+        "<p>This link is invalid or the item has been removed.</p>" +
+        '<a class="button button-primary" href="' + (isProduct ? "market.html" : "downloads.html") + '">Back to ' + (isProduct ? "Market" : "Downloads") + "</a>" +
       "</div>";
-    document.title = (isProduct ? "Produkt nenalezen" : "Soubor nenalezen") + " — SteamPoint";
+    document.title = (isProduct ? "Product not found" : "Download not found") + " — SteamPoint";
   }
 
   function setupReveal() {
@@ -434,7 +449,10 @@
     if (previews) {
       var selected = data.downloads.slice().sort(function (a, b) { return Number(b.sizeBytes) - Number(a.sizeBytes); }).slice(0, 3);
       previews.innerHTML = selected.map(function (file) {
-        return '<a class="preview-file" href="file.html?id=' + encodeURIComponent(file.id) + '"><img src="' + safeImage(file.image) + '" alt="" width="66" height="50" loading="lazy"><span><strong>' + escapeHTML(file.name) + '</strong><small>' + escapeHTML((downloadCategory(file.categoryId) || {}).name || "Soubor") + '</small></span><span class="preview-size">' + escapeHTML(file.sizeLabel) + "</span></a>";
+        if (file.available === false) {
+          return '<div class="preview-file is-unavailable"><img src="' + safeImage(file.image) + '" alt="" width="66" height="50" loading="lazy"><span><strong>' + escapeHTML(file.name) + '</strong><small>' + escapeHTML((downloadCategory(file.categoryId) || {}).name || "Download") + '</small></span><span class="preview-size unavailable-text">Unavailable</span></div>';
+        }
+        return '<a class="preview-file" href="file.html?id=' + encodeURIComponent(file.id) + '"><img src="' + safeImage(file.image) + '" alt="" width="66" height="50" loading="lazy"><span><strong>' + escapeHTML(file.name) + '</strong><small>' + escapeHTML((downloadCategory(file.categoryId) || {}).name || "Download") + '</small></span><span class="preview-size">' + escapeHTML(file.sizeLabel) + "</span></a>";
       }).join("");
     }
   }
@@ -456,7 +474,7 @@
             '<span class="category-icon">' + icon(category.icon) + "</span>" +
             "<h3>" + escapeHTML(category.name) + "</h3>" +
             "<p>" + escapeHTML(category.description) + "</p>" +
-            '<span class="category-meta"><span>' + count + (count === 1 ? " produkt" : count >= 2 && count <= 4 ? " produkty" : " produktů") + '</span><span aria-hidden="true">→</span></span>' +
+            '<span class="category-meta"><span>' + count + (count === 1 ? " product" : " products") + '</span><span aria-hidden="true">→</span></span>' +
           "</button>"
         );
       }).join("");
@@ -464,7 +482,7 @@
 
     function renderFilters() {
       filtersTarget.innerHTML =
-        '<button class="filter-chip' + (!activeCategory ? " is-active" : "") + '" type="button" data-product-filter="">Všechny</button>' +
+        '<button class="filter-chip' + (!activeCategory ? " is-active" : "") + '" type="button" data-product-filter="">All</button>' +
         data.productCategories.map(function (category) {
           return '<button class="filter-chip' + (activeCategory === category.id ? " is-active" : "") + '" type="button" data-product-filter="' + escapeHTML(category.id) + '">' + escapeHTML(category.name) + "</button>";
         }).join("");
@@ -473,8 +491,8 @@
     function renderProducts() {
       var products = activeCategory ? data.products.filter(function (product) { return product.categoryId === activeCategory; }) : data.products.slice();
       var active = productCategory(activeCategory);
-      setText("[data-market-title]", active ? active.name : "Všechny produkty");
-      setText("[data-product-count]", products.length + (products.length === 1 ? " produkt" : products.length >= 2 && products.length <= 4 ? " produkty" : " produktů"));
+      setText("[data-market-title]", active ? active.name : "All products");
+      setText("[data-product-count]", products.length + (products.length === 1 ? " product" : " products"));
       productsTarget.innerHTML = products.map(function (product) { return renderProductCard(product, true); }).join("");
       productsTarget.hidden = products.length === 0;
       var empty = $("[data-market-empty]");
@@ -528,19 +546,23 @@
     var info = Object.entries(product.info || {}).map(function (entry) {
       return '<div class="info-row"><dt>' + escapeHTML(entry[0]) + "</dt><dd>" + escapeHTML(entry[1]) + "</dd></div>";
     }).join("");
+    var productUnavailable = product.available === false;
+    var purchaseControl = productUnavailable
+      ? '<button class="button button-primary is-disabled unavailable-button" type="button" disabled>Unavailable</button>'
+      : '<button class="button button-primary" type="button" data-add-to-cart="' + escapeHTML(product.id) + '">' + icon("bag") + " Add to cart</button>";
 
     target.innerHTML =
-      '<a class="back-link" href="market.html' + (category ? "?category=" + encodeURIComponent(category.id) : "") + '"><span aria-hidden="true">←</span> Zpět do Marketu</a>' +
+      '<a class="back-link" href="market.html' + (category ? "?category=" + encodeURIComponent(category.id) : "") + '"><span aria-hidden="true">←</span> Back to Market</a>' +
       '<div class="detail-grid">' +
-        '<div class="detail-image-wrap reveal"><img class="detail-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="800" height="540"><div class="detail-image-caption"><span>Digitální produkt • Okamžitý přístup</span>' + (product.badge ? '<span class="detail-badge">' + escapeHTML(product.badge) + "</span>" : "") + "</div></div>" +
+        '<div class="detail-image-wrap reveal' + (productUnavailable ? " is-unavailable" : "") + '"><img class="detail-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="800" height="540">' + (productUnavailable ? '<span class="availability-ribbon">UNAVAILABLE</span>' : "") + '<div class="detail-image-caption"><span>Digital product</span>' + (product.badge ? '<span class="detail-badge unavailable-badge">' + escapeHTML(product.badge) + "</span>" : "") + "</div></div>" +
         '<div class="detail-copy reveal">' +
-          '<p class="eyebrow">' + escapeHTML(category ? category.name : "Digitální produkt") + "</p>" +
+          '<p class="eyebrow">' + escapeHTML(category ? category.name : "Digital product") + "</p>" +
           "<h1>" + escapeHTML(product.name) + "</h1>" +
           '<p class="detail-lead">' + escapeHTML(product.description) + "</p>" +
-          '<div class="detail-price-row"><div><span class="detail-price-label">Cena produktu</span><span class="detail-price">' + formatPrice(product.price) + '</span></div><button class="button button-primary" type="button" data-add-to-cart="' + escapeHTML(product.id) + '">' + icon("bag") + " Přidat do košíku</button></div>" +
-          (features ? '<div class="detail-block"><h2>Co balíček obsahuje</h2><ul class="feature-list">' + features + "</ul></div>" : "") +
-          (info ? '<div class="detail-block"><h2>Informace o produktu</h2><dl class="info-table">' + info + "</dl></div>" : "") +
-          '<p class="detail-trust">Po připojení platební brány lze produkt doručit automaticky.</p>' +
+          '<div class="detail-price-row"><div><span class="detail-price-label">Price</span><span class="detail-price">' + (productUnavailable ? "—" : formatPrice(product.price)) + "</span></div>" + purchaseControl + "</div>" +
+          (features ? '<div class="detail-block"><h2>Listing details</h2><ul class="feature-list">' + features + "</ul></div>" : "") +
+          (info ? '<div class="detail-block"><h2>Product information</h2><dl class="info-table">' + info + "</dl></div>" : "") +
+          '<p class="detail-trust">' + (productUnavailable ? "Purchasing is currently disabled." : "Digital delivery can be enabled after checkout integration.") + "</p>" +
         "</div>" +
       "</div>";
   }
@@ -561,7 +583,7 @@
 
     function renderFilters() {
       filtersTarget.innerHTML =
-        '<button class="filter-chip' + (!state.category ? " is-active" : "") + '" type="button" data-download-category="">Všechny soubory</button>' +
+        '<button class="filter-chip' + (!state.category ? " is-active" : "") + '" type="button" data-download-category="">All Downloads</button>' +
         data.downloadCategories.map(function (category) {
           var count = data.downloads.filter(function (file) { return file.categoryId === category.id; }).length;
           return '<button class="filter-chip' + (state.category === category.id ? " is-active" : "") + '" type="button" data-download-category="' + escapeHTML(category.id) + '">' + escapeHTML(category.name) + " (" + count + ")</button>";
@@ -578,7 +600,7 @@
       });
 
       files.sort(function (a, b) {
-        if (state.sort === "name") return String(a.name).localeCompare(String(b.name), "cs");
+        if (state.sort === "name") return String(a.name).localeCompare(String(b.name), "en");
         if (state.sort === "size-asc") return Number(a.sizeBytes) - Number(b.sizeBytes);
         if (state.sort === "size-desc") return Number(b.sizeBytes) - Number(a.sizeBytes);
         if (state.sort === "popular") return Number(b.downloadCount) - Number(a.downloadCount);
@@ -600,7 +622,7 @@
       listTarget.hidden = files.length === 0;
       var empty = $("[data-download-empty]");
       if (empty) empty.hidden = files.length !== 0;
-      setText("[data-download-count]", files.length + (files.length === 1 ? " nalezený soubor" : files.length >= 2 && files.length <= 4 ? " nalezené soubory" : " nalezených souborů"));
+      setText("[data-download-count]", files.length + (files.length === 1 ? " download found" : " downloads found"));
       var clearButtons = $$("[data-clear-download-filters]");
       clearButtons.forEach(function (button) {
         if (button.classList.contains("clear-filters")) button.hidden = !state.category && !state.search;
@@ -656,22 +678,23 @@
     document.title = file.name + " — SteamPoint";
     updateMetaDescription(file.shortDescription);
     var contents = (file.contents || []).map(function (item) { return "<li>" + escapeHTML(item) + "</li>"; }).join("");
-    var downloadButton = url
-      ? '<a class="button button-primary" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Stáhnout soubor <span aria-hidden="true">↗</span></a>'
-      : '<span class="button button-primary is-disabled" aria-disabled="true">Odkaz není nastaven</span>';
+    var fileUnavailable = file.available === false;
+    var downloadButton = !fileUnavailable && url
+      ? '<a class="button button-primary" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Download <span aria-hidden="true">↗</span></a>'
+      : '<button class="button button-primary is-disabled unavailable-button" type="button" disabled>Download unavailable</button>';
 
     target.innerHTML =
-      '<a class="back-link" href="downloads.html' + (category ? "?category=" + encodeURIComponent(category.id) : "") + '"><span aria-hidden="true">←</span> Zpět na Downloads</a>' +
+      '<a class="back-link" href="downloads.html' + (category ? "?category=" + encodeURIComponent(category.id) : "") + '"><span aria-hidden="true">←</span> Back to Downloads</a>' +
       '<div class="detail-grid">' +
-        '<div class="detail-image-wrap reveal"><img class="detail-image" src="' + safeImage(file.image) + '" alt="' + escapeHTML(file.name) + '" width="800" height="540"><div class="detail-image-caption"><span>Externě uložený soubor</span><span class="detail-badge">' + escapeHTML(file.fileType || "ZIP") + "</span></div></div>" +
+        '<div class="detail-image-wrap reveal' + (fileUnavailable ? " is-unavailable" : "") + '"><img class="detail-image" src="' + safeImage(file.image) + '" alt="' + escapeHTML(file.name) + '" width="800" height="540">' + (fileUnavailable ? '<span class="availability-ribbon">UNAVAILABLE</span>' : "") + '<div class="detail-image-caption"><span>Download listing</span><span class="detail-badge">' + escapeHTML(file.fileType || "FILE") + "</span></div></div>" +
         '<div class="detail-copy reveal">' +
-          '<div class="file-detail-meta"><span class="meta-pill primary">' + escapeHTML(file.sizeLabel) + '</span><span class="meta-pill">' + escapeHTML(category ? category.name : "Ostatní") + '</span><span class="meta-pill">↓ ' + formatNumber(file.downloadCount) + " stažení</span></div>" +
+          '<div class="file-detail-meta"><span class="meta-pill primary">' + escapeHTML(file.sizeLabel) + '</span><span class="meta-pill">' + escapeHTML(category ? category.name : "Other") + '</span><span class="meta-pill">' + (fileUnavailable ? "Unavailable" : "↓ " + formatNumber(file.downloadCount) + " downloads") + "</span></div>" +
           "<h1>" + escapeHTML(file.name) + "</h1>" +
           '<p class="detail-lead">' + escapeHTML(file.description) + "</p>" +
-          '<div class="detail-price-row"><div><span class="detail-price-label">Velikost archivu</span><span class="detail-price">' + escapeHTML(file.sizeLabel) + "</span></div>" + downloadButton + "</div>" +
-          (contents ? '<div class="detail-block"><h2>Obsah balíčku</h2><ul class="feature-list">' + contents + "</ul></div>" : "") +
-          '<div class="detail-block"><h2>Informace o souboru</h2><dl class="info-table"><div class="info-row"><dt>Formát</dt><dd>' + escapeHTML(file.fileType || "ZIP") + '</dd></div><div class="info-row"><dt>Kategorie</dt><dd>' + escapeHTML(category ? category.name : "Ostatní") + '</dd></div><div class="info-row"><dt>Přidáno</dt><dd>' + escapeHTML(formatDate(file.addedAt)) + '</dd></div><div class="info-row"><dt>Umístění</dt><dd>Externí HTTPS úložiště</dd></div></dl></div>' +
-          '<p class="external-note">Velké soubory nejsou součástí webového hostingu. Tlačítko otevře externí odkaz nastavený v centrální konfiguraci.</p>' +
+          '<div class="detail-price-row"><div><span class="detail-price-label">File size</span><span class="detail-price">' + escapeHTML(file.sizeLabel) + "</span></div>" + downloadButton + "</div>" +
+          (contents ? '<div class="detail-block"><h2>Details</h2><ul class="feature-list">' + contents + "</ul></div>" : "") +
+          '<div class="detail-block"><h2>Download information</h2><dl class="info-table"><div class="info-row"><dt>Format</dt><dd>' + escapeHTML(file.fileType || "FILE") + '</dd></div><div class="info-row"><dt>Category</dt><dd>' + escapeHTML(category ? category.name : "Other") + '</dd></div><div class="info-row"><dt>Added</dt><dd>' + escapeHTML(formatDate(file.addedAt)) + '</dd></div><div class="info-row"><dt>Status</dt><dd>' + (fileUnavailable ? "Unavailable" : "Available") + "</dd></div></dl></div>" +
+          '<p class="external-note">' + (fileUnavailable ? "This download is not available yet. The image and download URL can be replaced later in the central content configuration." : "The download opens the external URL set in the central content configuration.") + "</p>" +
         "</div>" +
       "</div>";
   }
@@ -691,7 +714,7 @@
       var items = cartDetails();
       if (!items.length) {
         target.innerHTML =
-          '<div class="empty-state cart-empty"><span class="empty-icon">' + icon("cart") + '</span><h2>Košík je zatím prázdný</h2><p>Prozkoumej nabídku a přidej produkt, který se ti hodí.</p><a class="button button-primary" href="market.html">Přejít do Marketu</a></div>';
+          '<div class="empty-state cart-empty"><span class="empty-icon">' + icon("cart") + '</span><h2>Your cart is empty</h2><p>Browse the Market to see current product listings.</p><a class="button button-primary" href="market.html">Go to Market</a></div>';
         return;
       }
 
@@ -706,13 +729,13 @@
           '<article class="cart-item">' +
             '<a href="product.html?id=' + encodeURIComponent(product.id) + '"><img class="cart-item-image" src="' + safeImage(product.image) + '" alt="' + escapeHTML(product.name) + '" width="130" height="88"></a>' +
             '<div class="cart-item-info"><span class="cart-item-category">' + escapeHTML(category ? category.name : "Produkt") + '</span><h3><a href="product.html?id=' + encodeURIComponent(product.id) + '">' + escapeHTML(product.name) + '</a></h3><p class="cart-unit-price">' + formatPrice(product.price) + " / kus</p></div>" +
-            '<div class="cart-item-actions"><div class="quantity-control"><button type="button" data-cart-decrease="' + escapeHTML(product.id) + '" aria-label="Snížit množství ' + escapeHTML(product.name) + '">−</button><input type="number" min="1" max="99" step="1" inputmode="numeric" value="' + item.quantity + '" data-cart-quantity="' + escapeHTML(product.id) + '" aria-label="Množství ' + escapeHTML(product.name) + '"><button type="button" data-cart-increase="' + escapeHTML(product.id) + '" aria-label="Zvýšit množství ' + escapeHTML(product.name) + '">+</button></div><button class="remove-item" type="button" data-cart-remove="' + escapeHTML(product.id) + '">Odstranit</button><span class="cart-line-price">' + formatPrice(Number(product.price) * item.quantity) + "</span></div>" +
+            '<div class="cart-item-actions"><div class="quantity-control"><button type="button" data-cart-decrease="' + escapeHTML(product.id) + '" aria-label="Decrease quantity of ' + escapeHTML(product.name) + '">−</button><input type="number" min="1" max="99" step="1" inputmode="numeric" value="' + item.quantity + '" data-cart-quantity="' + escapeHTML(product.id) + '" aria-label="Quantity of ' + escapeHTML(product.name) + '"><button type="button" data-cart-increase="' + escapeHTML(product.id) + '" aria-label="Increase quantity of ' + escapeHTML(product.name) + '">+</button></div><button class="remove-item" type="button" data-cart-remove="' + escapeHTML(product.id) + '">Remove</button><span class="cart-line-price">' + formatPrice(Number(product.price) * item.quantity) + "</span></div>" +
           "</article>"
         );
       }).join("");
 
       target.innerHTML =
-        '<div class="cart-layout"><div class="cart-list">' + rows + '</div><aside class="cart-summary"><h2>Souhrn objednávky</h2><div class="summary-row"><span>Produkty (' + cartCount() + ' ks)</span><strong>' + formatPrice(subtotal) + '</strong></div><div class="summary-row"><span>Digitální doručení</span><strong>Zdarma</strong></div><div class="summary-row summary-total"><span>Celkem</span><strong>' + formatPrice(subtotal) + '</strong></div><a class="button button-primary button-full" href="checkout.html">Pokračovat k objednávce <span aria-hidden="true">→</span></a><p class="summary-note">Toto je ukázkový checkout bez aktivní platby.</p></aside></div>';
+        '<div class="cart-layout"><div class="cart-list">' + rows + '</div><aside class="cart-summary"><h2>Order summary</h2><div class="summary-row"><span>Products (' + cartCount() + ')</span><strong>' + formatPrice(subtotal) + '</strong></div><div class="summary-row"><span>Digital delivery</span><strong>Free</strong></div><div class="summary-row summary-total"><span>Total</span><strong>' + formatPrice(subtotal) + '</strong></div><a class="button button-primary button-full" href="checkout.html">Continue to checkout <span aria-hidden="true">→</span></a><p class="summary-note">This is a demo checkout without active payments.</p></aside></div>';
     }
 
     target.addEventListener("click", function (event) {
@@ -754,7 +777,7 @@
     var items = cartDetails();
     if (!items.length) {
       target.innerHTML =
-        '<div class="empty-state cart-empty"><span class="empty-icon">' + icon("cart") + '</span><h2>Nemáš co objednat</h2><p>Nejdřív přidej alespoň jeden produkt do košíku.</p><a class="button button-primary" href="market.html">Vybrat produkty</a></div>';
+        '<div class="empty-state cart-empty"><span class="empty-icon">' + icon("cart") + '</span><h2>There is nothing to order</h2><p>No products are currently available for purchase.</p><a class="button button-primary" href="market.html">View Market</a></div>';
       return;
     }
     var total = items.reduce(function (sum, item) { return sum + Number(item.product.price) * item.quantity; }, 0);
@@ -764,14 +787,14 @@
 
     target.innerHTML =
       '<div class="checkout-layout">' +
-        '<form class="checkout-card" data-checkout-form><h2>Kontaktní údaje</h2><p class="checkout-intro">Vyplň údaje pro ukázkové dokončení objednávky.</p><div class="demo-notice"><span>ⓘ</span><span><strong>Demo režim:</strong> formulář nic neodesílá a neprovádí platbu. Je připravený jako základ pro budoucí napojení backendu.</span></div><div class="form-grid">' +
-          '<div class="form-field"><label for="checkout-name">Jméno a příjmení</label><input id="checkout-name" name="name" type="text" autocomplete="name" required placeholder="Jan Novák"></div>' +
-          '<div class="form-field"><label for="checkout-email">E-mail</label><input id="checkout-email" name="email" type="email" autocomplete="email" required placeholder="jan@example.cz"></div>' +
-          '<div class="form-field full"><label for="checkout-note">Poznámka (volitelná)</label><textarea id="checkout-note" name="note" placeholder="Zde můžeš doplnit poznámku…"></textarea></div>' +
-          '<label class="checkbox-field"><input type="checkbox" required><span>Beru na vědomí, že jde o demonstrační objednávku bez skutečné platby a doručení.</span></label>' +
-          '<div class="form-field full"><button class="button button-primary button-full" type="submit">Dokončit demo objednávku</button></div>' +
+        '<form class="checkout-card" data-checkout-form><h2>Contact details</h2><p class="checkout-intro">Enter details to complete the demo order.</p><div class="demo-notice"><span>ⓘ</span><span><strong>Demo mode:</strong> this form does not submit data or process payment. It is a foundation for future backend integration.</span></div><div class="form-grid">' +
+          '<div class="form-field"><label for="checkout-name">Full name</label><input id="checkout-name" name="name" type="text" autocomplete="name" required placeholder="Alex Smith"></div>' +
+          '<div class="form-field"><label for="checkout-email">Email</label><input id="checkout-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com"></div>' +
+          '<div class="form-field full"><label for="checkout-note">Note (optional)</label><textarea id="checkout-note" name="note" placeholder="Add a note…"></textarea></div>' +
+          '<label class="checkbox-field"><input type="checkbox" required><span>I understand that this is a demo order without actual payment or delivery.</span></label>' +
+          '<div class="form-field full"><button class="button button-primary button-full" type="submit">Complete demo order</button></div>' +
         "</div></form>" +
-        '<aside class="cart-summary"><h2>Tvoje objednávka</h2><div class="checkout-summary-list">' + summaryItems + '</div><div class="summary-row summary-total"><span>Celkem</span><strong>' + formatPrice(total) + '</strong></div><a class="text-link" href="cart.html"><span aria-hidden="true">←</span> Upravit košík</a></aside>' +
+        '<aside class="cart-summary"><h2>Your order</h2><div class="checkout-summary-list">' + summaryItems + '</div><div class="summary-row summary-total"><span>Total</span><strong>' + formatPrice(total) + '</strong></div><a class="text-link" href="cart.html"><span aria-hidden="true">←</span> Edit cart</a></aside>' +
       "</div>";
 
     var form = $("[data-checkout-form]", target);
@@ -784,7 +807,7 @@
       var orderCode = "SP-" + Date.now().toString(36).toUpperCase().slice(-7);
       writeCart([]);
       target.innerHTML =
-        '<div class="checkout-success"><span class="success-icon">✓</span><p class="eyebrow" style="justify-content:center">Demo dokončeno</p><h2>Objednávka je připravená.</h2><p>Ukázkový proces proběhl správně a košík byl vyprázdněn. Pro reálný prodej je potřeba připojit platební bránu a doručovací backend.</p><span class="order-code">' + orderCode + '</span><div><a class="button button-primary" href="market.html">Pokračovat v Marketu</a></div></div>';
+        '<div class="checkout-success"><span class="success-icon">✓</span><p class="eyebrow" style="justify-content:center">Demo complete</p><h2>The order is ready.</h2><p>The demo flow completed successfully and the cart was cleared. Real sales require a payment provider and secure delivery backend.</p><span class="order-code">' + orderCode + '</span><div><a class="button button-primary" href="market.html">Continue to Market</a></div></div>';
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }

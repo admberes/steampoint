@@ -27,6 +27,15 @@ Ukázkové obrázky jsou ve složce **assets/images**. Vlastní obrázek zkopír
 
 Doporučený poměr stran náhledů je přibližně 800 × 540 px. Formáty SVG, WebP, PNG a JPG fungují bez dalších úprav.
 
+Aktuální karta Downloads používá neutrální obrázek **assets/images/placeholder-download.svg**. Až bude připravený finální obrázek, stačí v položce **Coming Soon** změnit hodnotu **image**.
+
+## Aktuální stav nabídky
+
+- Market obsahuje jednu kategorii **Accounts** a nedostupný produkt **Steam Account**.
+- Downloads obsahuje 18 herních kategorií a jednu nedostupnou kartu **Coming Soon**.
+- Pole **available: false** deaktivuje otevření, nákup nebo stažení položky.
+- Pro budoucí zveřejnění nastav **available: true** a doplň platnou cenu nebo **downloadUrl**.
+
 ## Nasazení na Cloudflare Pages
 
 ### Přímé nahrání
@@ -52,7 +61,7 @@ Pozor: projekt založený přes Direct Upload nelze později přepnout na Git in
 - Checkout je záměrně demonstrační. Neprovádí skutečnou platbu ani nic neposílá na server.
 - Pro reálný prodej je potřeba doplnit platební bránu, ověřování objednávek a bezpečné doručení souborů.
 - Velké soubory se na Pages nenahrávají. Do **downloadUrl** vlož HTTPS odkaz na externí úložiště.
-- Ukázkové odkazy nyní vedou na **example.com**; před zveřejněním je nahraď skutečnými odkazy.
+- Nedostupný obsah nemá aktivní nákupní ani download odkaz.
 - SteamPoint používá vlastní logo a není spojený s platformou Steam.
 
 ## Stránky
