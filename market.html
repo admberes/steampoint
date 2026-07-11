@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+  <meta name="description" content="SteamPoint Market — browse available digital products.">
+  <title>Market — SteamPoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/content.js"></script><script defer src="assets/js/app.js"></script>
+</head>
+<body data-page="market">
+  <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-site-header></header>
+  <main id="main-content">
+    <section class="page-hero section compact-hero">
+      <div class="container page-hero-inner reveal"><p class="eyebrow">Market</p><h1>Find What You’re <span class="text-gradient">Looking For</span></h1><p>Browse available digital products and find exactly what you need.</p></div>
+    </section>
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-title-row reveal"><div><p class="eyebrow">Category</p><h2>Browse the Market</h2></div><button class="text-link text-button" type="button" data-clear-product-filter>View all <span aria-hidden="true">→</span></button></div>
+        <div class="category-grid" data-product-categories></div>
+      </div>
+    </section>
+    <section class="section section-surface" id="products">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div><p class="eyebrow">Market</p><h2 data-market-title>All products</h2></div>
+          <p class="result-count" data-product-count></p>
+        </div>
+        <div class="filter-chips" data-product-filters aria-label="Product filters"></div>
+        <div class="card-grid product-grid" data-market-products></div>
+        <div class="empty-state" data-market-empty hidden><span class="empty-icon">◇</span><h3>Nothing is listed in this category</h3><p>Try another category or view all products.</p><button class="button button-secondary" type="button" data-clear-product-filter>View all</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="title desc">
+  <title id="title">Download placeholder</title>
+  <desc id="desc">Neutral SteamPoint placeholder ready to be replaced</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#071527"/>
+      <stop offset="1" stop-color="#17223d"/>
+    </linearGradient>
+    <linearGradient id="line" x2="1" y2="1">
+      <stop stop-color="#48d9ff"/>
+      <stop offset="1" stop-color="#615dff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="42" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="154" fill="#168cff" opacity=".06"/>
+  <rect x="242" y="116" width="316" height="292" rx="28" fill="#0b1d33" stroke="#315f82" stroke-width="3"/>
+  <path d="M322 220h156M322 264h156M322 308h102" stroke="#46677f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M400 148v56m-24-25 24 25 24-25" fill="none" stroke="url(#line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="322" y="350" width="156" height="16" rx="8" fill="url(#line)" opacity=".55"/>
+  <text x="400" y="470" fill="#7f9ab0" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" letter-spacing="4">COMING SOON</text>
+</svg>

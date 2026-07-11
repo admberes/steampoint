@@ -1,0 +1,10 @@
+{
+  "name": "SteamPoint",
+  "short_name": "SteamPoint",
+  "description": "Digital products, useful downloads, and community content in one place.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
