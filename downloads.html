@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07111f">
+  <meta name="description" content="SteamPoint Downloads – ZIP balíčky a soubory ke stažení."><title>Downloads — SteamPoint</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/content.js"></script><script defer src="assets/js/app.js"></script>
+</head>
+<body data-page="downloads">
+  <a class="skip-link" href="#main-content">Přejít na obsah</a><header class="site-header" data-site-header></header>
+  <main id="main-content">
+    <section class="page-hero section compact-hero"><div class="container page-hero-inner reveal"><p class="eyebrow">Knihovna souborů</p><h1>Stahuj. Tvoř. <span class="text-gradient">Posouvej se dál.</span></h1><p>Od lehkých šablon po rozsáhlé archivy. Najdi přesně ten soubor, který hledáš.</p></div></section>
+    <section class="section section-tight downloads-section">
+      <div class="container">
+        <div class="download-controls reveal">
+          <label class="search-field" for="download-search"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Hledat soubory</span><input id="download-search" type="search" autocomplete="off" placeholder="Hledat podle názvu, popisu nebo kategorie…" data-download-search></label>
+          <label class="select-field"><span class="sr-only">Seřadit soubory</span><select data-download-sort><option value="newest">Nejnovější</option><option value="popular">Nejstahovanější</option><option value="name">Podle názvu</option><option value="size-asc">Velikost: nejmenší</option><option value="size-desc">Velikost: největší</option></select><span class="select-chevron" aria-hidden="true"></span></label>
+        </div>
+        <div class="filter-chips download-filter-chips" data-download-filters aria-label="Kategorie souborů"></div>
+        <div class="catalog-toolbar catalog-toolbar-small"><p class="result-count" data-download-count></p><button class="clear-filters" type="button" data-clear-download-filters hidden>Vymazat filtry</button></div>
+        <div class="download-grid" data-download-list></div>
+        <div class="empty-state" data-download-empty hidden><span class="empty-icon">⌕</span><h3>Žádný soubor neodpovídá</h3><p>Zkus jiný výraz nebo vymaž aktivní filtr.</p><button class="button button-secondary" type="button" data-clear-download-filters>Vymazat filtry</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer><div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
